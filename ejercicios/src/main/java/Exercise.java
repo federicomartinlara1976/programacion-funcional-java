@@ -66,7 +66,6 @@ public class Exercise {
      * Pista: Crea la expresión lambda que el método test ejecutará.
      */
     public static Predicate<Student> createExcellentStudentPredicate() {
-        // TODO: Implementar usando Predicate<Student>
         Predicate<Student> p = student -> student.getGrade() >= 9.0 && student.getAge() <= 25;
         return p;
     }
