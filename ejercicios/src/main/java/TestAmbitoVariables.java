@@ -21,6 +21,9 @@ public class TestAmbitoVariables {
 		TestAmbitoVariables testAmbitoVariables = new TestAmbitoVariables();
 		testAmbitoVariables.metodo(); // Llamamos al método
 		log.info("El valor de n de la clase TestAmbitoVariables es: {}", testAmbitoVariables.getN());
+		
+		Object ob = new Object();
+		log.info("La referencia del objeto ob es {}", ob);
 	}
 
 }
