@@ -1,5 +1,5 @@
 
-public class TestCompilation {
+public class TestCompilationRecord {
 	
 	// A - No compila. No puede haber miembros dentro de un record
 	//record PointA(int x, int y) {
