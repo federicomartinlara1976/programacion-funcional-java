@@ -1,3 +1,5 @@
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -7,23 +9,26 @@ public class TestCicloVida {
 	String name;
 	
 	{
-		log.info("n = {}", n);
+		log.info("n = {}, name = {}", n, name);
 	}
 	
 	public TestCicloVida() {
 		n = 1;
 		name = "TestCicloVida";
-		log.info("n = {}, name = {}", n, name);
 	}
 	
 	public TestCicloVida(int n, String name) {
 		this.n = n;
 		this.name = name;
+	}
+	
+	@PostConstruct
+	private void postConstruct() {
 		log.info("n = {}, name = {}", n, name);
 	}
 		
-	@Override
-	protected void finalize() {
+	@PreDestroy
+	private void onFinalize() {
 		log.info("Objeto con nombre {} marcado para eliminación", name);
 	}
 	
@@ -33,11 +38,12 @@ public class TestCicloVida {
 		
 		log.info("testCicloVida1 = {}, testCicloVida2 = {}", testCicloVida1, testCicloVida2);
 		
+		testCicloVida1 = testCicloVida2; // Asignamos el segundo al primero
+		testCicloVida2 = null; // Asignamos null al segundo
+		
+		log.info("testCicloVida1 = {}, testCicloVida2 = {}", testCicloVida1, testCicloVida2);
+		
 		// Llama al recolector de basura
 		System.gc();
-		
-		try {
-			Thread.sleep(10000);
-		} catch (InterruptedException e) {}
 	}
 }
