@@ -24,10 +24,10 @@ public class EmployeeController {
 	}
 	
 	public static void main(String[] args) {
-		try {
+		try (Scanner scanner = new Scanner(System.in)) {
 			EmployeeController controller = new EmployeeController();
 			
-			Scanner scanner = new Scanner(System.in);
+			
 			
 			log.info("Ingrese el email del empleado: ");
 			
