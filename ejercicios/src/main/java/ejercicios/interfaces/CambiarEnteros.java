@@ -1,10 +1,12 @@
 package ejercicios.interfaces;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
 @ToString
+@AllArgsConstructor
 public class CambiarEnteros implements Intercambiable<Integer> {
 
 	@Getter
@@ -14,10 +16,4 @@ public class CambiarEnteros implements Intercambiable<Integer> {
 	@Getter
 	@Setter
 	private Integer b;
-
-	public CambiarEnteros(Integer a, Integer b) {
-		super();
-		this.a = a;
-		this.b = b;
-	}
 }
