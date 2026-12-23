@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public abstract class Figura {
+public abstract class Figura implements AreaCalculable {
 
 	@Getter
 	private final String color;
@@ -12,6 +12,4 @@ public abstract class Figura {
 	protected Figura(String color) {
 		this.color = color;
 	}
-	
-	public abstract double area();
 }
