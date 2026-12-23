@@ -12,4 +12,8 @@ public class BeanNumber<T extends Number> {
 	@Getter
 	@Setter
 	T dato;
+	
+	public String tipo() {
+		return dato.getClass().getName();
+	}
 }
