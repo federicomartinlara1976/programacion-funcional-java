@@ -12,7 +12,7 @@ public class TestColas {
 	public static void main(String[] args) {
 		Queue<Integer> queue = new LinkedList<>(List.of(1, 3, 5, 7));
 		
-		log.info("Cola actual:");
+		log.info("Cola actual, primero: {}", queue.peek());
 		queue.forEach(e -> log.info("{}", e));
 		
 		log.info("Añadir 9, 11, 13");
@@ -20,7 +20,7 @@ public class TestColas {
 		queue.add(11);
 		queue.add(13);
 		
-		log.info("Cola actual:");
+		log.info("Cola actual, primero: {}", queue.peek());
 		queue.forEach(e -> log.info("{}", e));
 		
 		log.info("Sacar el primero (1)");
@@ -28,7 +28,7 @@ public class TestColas {
 		
 		log.info("Elemento extraido: {}", num);
 		
-		log.info("Cola actual:");
+		log.info("Cola actual, primero: {}", queue.peek());
 		queue.forEach(e -> log.info("{}", e));
 		
 		log.info("Vaciar la cola");
