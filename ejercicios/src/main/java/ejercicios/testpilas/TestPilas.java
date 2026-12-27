@@ -34,10 +34,8 @@ public class TestPilas {
 		stack.forEach(e -> log.info("{}", e));
 		
 		log.info("Vaciar la pila");
-		stack.clear();
-		
-		if (stack.isEmpty()) {
-			log.info("La pila está vacía");
+		while (!stack.isEmpty()) {
+			log.info("Sacando {}", stack.pop());
 		}
 	}
 

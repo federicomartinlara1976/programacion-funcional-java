@@ -32,10 +32,8 @@ public class TestColas {
 		queue.forEach(e -> log.info("{}", e));
 		
 		log.info("Vaciar la cola");
-		queue.clear();
-		
-		if (queue.isEmpty()) {
-			log.info("La cola está vacía");
+		while (!queue.isEmpty()) {
+			log.info("Sacando {}", queue.poll());
 		}
 	}
 
