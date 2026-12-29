@@ -18,5 +18,12 @@ public class StreamTest {
 				.reduce(0, (n1, n2) -> n1 + n2);
 		
 		log.info("La suma de los números impares es {}", suma);
+		
+		Stream<Integer> nums = Stream.of(20, 5, 8, 3, 9);
+		
+		log.info("Total: {}", 
+				nums.
+					filter(n -> n%2 == 0)
+					.peek(n -> log.info("par: {}", n)).count());
 	}
 }
