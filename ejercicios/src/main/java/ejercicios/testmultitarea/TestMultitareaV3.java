@@ -1,5 +1,7 @@
 package ejercicios.testmultitarea;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -14,36 +16,36 @@ public class TestMultitareaV3 {
 		Recurso recurso = new RecursoCompartidoV2();
 		ExecutorService executor = Executors.newFixedThreadPool(10);
 
-        try {
-            for (int i = 1; i <= 10; i++) {
-            	try {
-	                String nombre = "Hilo-" + i;
-	
-	                // Si devolvemos un resultado, tenemos que usar un Callable
-	                Future<Integer> cuenta = executor.submit(() -> {
-	                    try {
-	                        recurso.usarRecurso(nombre);
-	                    } catch (InterruptedException e) {
-	                        Thread.currentThread().interrupt();
-	                    }
-	                    
-						return recurso.getContador();
-	                });
+		List<Future<Integer>> cuentas = new ArrayList<>();
 
-	                // Por si queremos monitorizar la espera
-//	                while (!cuenta.isDone()) {
-//	                	log.debug("{} está esperando para resultado", nombre);
-//	                }
-	                
-	                log.info("Valor de la cuenta para {}: {}", nombre, cuenta.get());
-            	} catch (ExecutionException | InterruptedException e) {
-            		log.error(e.getMessage());
-            		Thread.currentThread().interrupt();
-            	}
-            }
-        } finally {
-            executor.shutdown();
-        }
+		try {
+			for (int i = 1; i <= 10; i++) {
+				String nombre = "Hilo-" + i;
+
+				Future<Integer> cuenta = executor.submit(() -> {
+					recurso.usarRecurso(nombre);
+					return recurso.getContador();
+				});
+
+				cuentas.add(cuenta);
+			}
+
+			for (int i = 0; i < cuentas.size(); i++) {
+				String nombre = "Hilo-" + (i + 1);
+
+				try {
+					Integer valor = cuentas.get(i).get();
+					log.info("Valor de la cuenta para {}: {}", nombre, valor);
+				} catch (ExecutionException e) {
+					log.error("Error ejecutando " + nombre, e.getCause());
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+					break;
+				}
+			}
+		} finally {
+			executor.shutdown();
+		}
 
 //        try {
 //        	if (!executor.awaitTermination(1, TimeUnit.MINUTES)) {
