@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 public class TestMultitarea {
 
 	public static void main(String[] args) {
-		RecursoCompartido recurso = new RecursoCompartido();
+		Recurso recurso = new RecursoCompartido();
         Thread[] hilos = new Thread[3];
 
         for (int i = 0; i < hilos.length; i++) {
