@@ -24,6 +24,7 @@ public class CloseableObject implements AutoCloseable {
 	
 	@SneakyThrows
 	public void doIncorrectAction() {
+		log.info("Hacer la acción incorrecta del objeto {}", name);
 		throw new IllegalArgumentException("Error!");
 	}
 
