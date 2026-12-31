@@ -23,14 +23,18 @@ public class TestMultitareaV3 {
 				String nombre = "Hilo-" + i;
 
 				Future<Integer> cuenta = executor.submit(() -> {
-					// Usa el recurso 5 veces
-					for (int j=0; j<5; j++) {
+					/** 
+					 * Usa el recurso 5 veces, pero sólo 1 vez en cada iteración, así se
+					 * puede ver cómo se van alternando los hilos en su uso 
+					 */
+					for (int j = 0; j < 5; j++) {
 						recurso.usarRecurso(nombre);
 					}
-					
+
 					return recurso.getContador();
 				});
 
+				log.info("Añadir cuenta de {} para ver los resultados", nombre);
 				cuentas.add(cuenta);
 			}
 

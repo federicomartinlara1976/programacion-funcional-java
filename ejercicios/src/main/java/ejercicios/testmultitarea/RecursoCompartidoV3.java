@@ -9,6 +9,10 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class RecursoCompartidoV3 implements Recurso {
 	
+	/** 
+	 * Tiene que ser private y final, para que no pueda
+	 * ser modificado de forma externa
+	 */
 	private final Semaphore semaforo = new Semaphore(1, true);
 	
 	@Getter
@@ -23,7 +27,7 @@ public class RecursoCompartidoV3 implements Recurso {
             Thread.sleep(1000);
             contador++;
         } finally {
-        	log.info("{} ha terminado y libera el recurso.", nombreHilo);
+        	log.info("{} ha terminado y libera el recurso para que lo use otro.", nombreHilo);
         	semaforo.release();
         }
     }
