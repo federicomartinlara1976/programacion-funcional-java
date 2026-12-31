@@ -13,7 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 public class TestMultitareaV3 {
 
 	public static void main(String[] args) {
-		Recurso recurso = new RecursoCompartidoV2();
+		Recurso recurso = new RecursoCompartidoV3();
 		ExecutorService executor = Executors.newFixedThreadPool(10);
 
 		List<Future<Integer>> cuentas = new ArrayList<>();
