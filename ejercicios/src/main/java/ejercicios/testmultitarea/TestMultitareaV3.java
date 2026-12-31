@@ -34,6 +34,7 @@ public class TestMultitareaV3 {
 					return recurso.getContador();
 				});
 
+				log.info("Añadir cuenta de {} para ver los resultados", nombre);
 				cuentas.add(cuenta);
 			}
 
