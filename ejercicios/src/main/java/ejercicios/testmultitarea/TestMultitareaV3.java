@@ -6,6 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -16,13 +17,13 @@ public class TestMultitareaV3 {
 		Recurso recurso = new RecursoCompartidoV3();
 		ExecutorService executor = Executors.newFixedThreadPool(10);
 
-		List<Future<Integer>> cuentas = new ArrayList<>();
+		List<Future<AtomicInteger>> cuentas = new ArrayList<>();
 
 		try {
 			for (int i = 1; i <= 10; i++) {
 				String nombre = "Hilo-" + i;
 
-				Future<Integer> cuenta = executor.submit(() -> {
+				Future<AtomicInteger> cuenta = executor.submit(() -> {
 					/** 
 					 * Usa el recurso 5 veces, pero sólo 1 vez en cada iteración, así se
 					 * puede ver cómo se van alternando los hilos en su uso 
@@ -42,7 +43,7 @@ public class TestMultitareaV3 {
 				String nombre = "Hilo-" + (i + 1);
 
 				try {
-					Integer valor = cuentas.get(i).get();
+					AtomicInteger valor = cuentas.get(i).get();
 					log.info("Valor de la cuenta para {}: {}", nombre, valor);
 				} catch (ExecutionException e) {
 					log.error("Error ejecutando " + nombre, e.getCause());

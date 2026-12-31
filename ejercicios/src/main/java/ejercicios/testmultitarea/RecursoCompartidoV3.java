@@ -1,6 +1,7 @@
 package ejercicios.testmultitarea;
 
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import lombok.Getter;
 import lombok.SneakyThrows;
@@ -16,7 +17,7 @@ public class RecursoCompartidoV3 implements Recurso {
 	private final Semaphore semaforo = new Semaphore(1, true);
 	
 	@Getter
-	private Integer contador = 0;
+	private AtomicInteger contador = new AtomicInteger(0);
 
 	@SneakyThrows(InterruptedException.class)
     public void usarRecurso(String nombreHilo) {
@@ -25,7 +26,7 @@ public class RecursoCompartidoV3 implements Recurso {
         try {
         	log.info("{} está usando el recurso.", nombreHilo);
             Thread.sleep(1000);
-            contador++;
+            log.info("Cuenta: {}", contador.incrementAndGet());
         } finally {
         	log.info("{} ha terminado y libera el recurso para que lo use otro.", nombreHilo);
         	semaforo.release();
