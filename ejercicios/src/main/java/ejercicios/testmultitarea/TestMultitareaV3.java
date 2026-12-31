@@ -23,7 +23,11 @@ public class TestMultitareaV3 {
 				String nombre = "Hilo-" + i;
 
 				Future<Integer> cuenta = executor.submit(() -> {
-					recurso.usarRecurso(nombre);
+					// Usa el recurso 5 veces
+					for (int j=0; j<5; j++) {
+						recurso.usarRecurso(nombre);
+					}
+					
 					return recurso.getContador();
 				});
 
