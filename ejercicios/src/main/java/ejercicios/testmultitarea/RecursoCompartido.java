@@ -1,5 +1,7 @@
 package ejercicios.testmultitarea;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -9,7 +11,7 @@ public class RecursoCompartido implements Recurso {
 	private boolean enUso = false;
 	
 	@Getter
-	private Integer contador = 0;
+	private AtomicInteger contador = new AtomicInteger(0);
 
     @Override
 	public void usarRecurso(String nombreHilo) throws InterruptedException {
@@ -24,7 +26,7 @@ public class RecursoCompartido implements Recurso {
         try {
             log.info("{} está usando el recurso.", nombreHilo);
             Thread.sleep(1000);
-            contador++;
+            log.info("Cuenta: {}", contador.incrementAndGet());
         } finally {
             synchronized (this) {
                 enUso = false;
